@@ -14,7 +14,7 @@ public class Chromosome implements Comparable<Chromosome> {
         this.genes = genes.clone();
     }
 
-    public  Chromosome copy() {
+    public Chromosome copy() {
         Chromosome c = new Chromosome(genes);
         c.fitness = this.fitness;
         return c;
@@ -56,7 +56,6 @@ public class Chromosome implements Comparable<Chromosome> {
         return key.toString();
     }
 
-    @Override
     public String toString() {
         return new String(genes);
     }
