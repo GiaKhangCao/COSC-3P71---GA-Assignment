@@ -162,13 +162,4 @@ public class Evaluation {
         
         return score;
       }
-
-      public static void main(String[] args) {
-        String c = "xbwdesmhihslwhkktefvktkktcwfpiibihwmosfilojvooegvefwnochsuuspsureifakbnlalzsrsroiejwzgfp"
-         + "jczldokrceoahzshpbdwpcjstacgbarfwifwohylckafckzwwomlalghrtafchfetcgfpfrgxclwzocdctmjebx";
-        System.out.println(Evaluation.fitness("password", c));         // low
-        System.out.println(Evaluation.fitness("p-a-s-s-w-o-r-d", c));  // identical to above
-        System.out.println(Evaluation.fitness("qwerty", c));           // noticeably higher
-        System.out.println(Evaluation.decrypt("password", c));         // readable Turing quote
-      }
 }
