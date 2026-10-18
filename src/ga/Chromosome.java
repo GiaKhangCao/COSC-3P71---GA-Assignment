@@ -6,10 +6,12 @@ public class Chromosome implements Comparable<Chromosome> {
     private final char[] genes;
     private double fitness = Double.NaN;
 
+    // Creates a chromosome of the given length
     public  Chromosome(int length) {
         this.genes = new  char[length];
     }
 
+    // Creates a chromosome wrapping a copy of the given genes
     public Chromosome(char[] genes) {
         this.genes = genes.clone();
     }
@@ -28,6 +30,7 @@ public class Chromosome implements Comparable<Chromosome> {
         return  genes[i];
     }
 
+    // Sets a gene and invalidates the cached fitness.
     public void setGene(int i, char c) {
         genes[i] = c;
         fitness = Double.NaN;
