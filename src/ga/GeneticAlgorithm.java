@@ -16,8 +16,7 @@ public class GeneticAlgorithm {
     private final Selection selection;
     private final CrossoverOperator crossover;
     private final Mutator mutator;
-    private final Evaluation evaluator;
-    private final String cipherText;
+    private final FitnessEvaluator evaluator;
 
     private final List<GeneStats> history = new ArrayList<>();
     private Chromosome bestEver;
@@ -26,7 +25,7 @@ public class GeneticAlgorithm {
                             Random rng,
                             CrossoverOperator crossover,
                             Mutator mutator,
-                            Evaluation evaluator,
+                            FitnessEvaluator evaluator,
                             String cipherText) {
         this.params = params;
         this.rng = rng;
@@ -35,24 +34,19 @@ public class GeneticAlgorithm {
         this.evaluator = evaluator;
         this.initializer = new PopulationInitializer(rng);
         this.selection = new Selection(params.selectionSize, rng);
-        this.cipherText = cipherText.toLowerCase().replaceAll("[^a-z]", "");
-    }
-
-    private void evaluate(List<Chromosome> population) {
-        for (Chromosome c : population) {
-            if (!c.isEvaluated()) {
-                c.setFitness(Evaluation.fitness(c.toKey(), cipherText));
-            }
-        }
     }
 
     public Chromosome run() {
         List<Chromosome> population = initializer.CreatePopulation(params.populationSize, params.chromosomeLength1);
-        evaluate(population);
 
-        // for (int gen = 0; gen < params.maxGenerations; gen++) {
-        //     Collection.sort(population);
-        // }
-        return null;
+        for (int gen = 1; gen <= params.maxGenerations; gen++) {
+            evaluator.evaluateAll(population);
+            GeneStats stats = GeneStats.from(gen, population);
+            history.add(stats);
+            if (bestEver == null || stats.bestFitness < bestEver.getFitness()) {
+                bestEver = selection.select(population);
+            }
+        }
+        return bestEver;
     }
 }
