@@ -1,11 +1,9 @@
 package ga;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 
-import decryptga.Evaluation;
 import ga.crossover.CrossoverOperator;
 import ga.mutation.Mutator;
 
@@ -47,6 +45,14 @@ public class GeneticAlgorithm {
                 bestEver = selection.select(population);
             }
         }
+        return bestEver;
+    }
+
+    public List<GeneStats> getHistory() {
+        return history;
+    }
+
+    public Chromosome getBestEver() {
         return bestEver;
     }
 }
