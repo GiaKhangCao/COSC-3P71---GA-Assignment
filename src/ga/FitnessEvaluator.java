@@ -23,7 +23,7 @@ public class FitnessEvaluator {
         return Evaluation.decrypt(c.toString(), cipherText);
     }
 
-    public void EvaluateAll(List<Chromosome> population) {
+    public void evaluateAll(List<Chromosome> population) {
         for (Chromosome c : population) {
             if (!c.isEvaluated()) {
                 evaluate(c);
