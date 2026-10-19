@@ -1,5 +1,7 @@
 package ga;
 
+import java.util.List;
+
 public class GeneStats {
     public final int generation;
     public final double bestFitness;
@@ -13,7 +15,21 @@ public class GeneStats {
         this.bestKey = bestKey;
     }
 
-    public static GeneStats from(int generation, double bestFitness, double averageFitness, String bestKey) {
+    public static GeneStats from(int generation, List<Chromosome> population) {
+        double bestFitness = Double.POSITIVE_INFINITY;
+        double totalFitness = 0.0;
+        String bestKey = null;
+
+        for (Chromosome c : population) {
+            double fitness = c.getFitness();
+            totalFitness += fitness;
+            if (fitness < bestFitness) {
+                bestFitness = fitness;
+                bestKey = c.toString();
+            }
+        }
+
+        double averageFitness = totalFitness / population.size();
         return new GeneStats(generation, bestFitness, averageFitness, bestKey);
     }
 
