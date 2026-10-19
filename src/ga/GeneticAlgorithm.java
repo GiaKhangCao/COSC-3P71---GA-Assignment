@@ -1,6 +1,7 @@
 package ga;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -41,6 +42,8 @@ public class GeneticAlgorithm {
             evaluator.evaluateAll(population);
             recordGenerationStats(gen, population);
         }
+        evaluator.evaluateAll(population);
+        recordGenerationStats(params.maxGenerations + 1, population);
         return bestEver;
     }
 
@@ -49,7 +52,7 @@ public class GeneticAlgorithm {
         history.add(stats);
 
         if (bestEver == null || stats.bestFitness < bestEver.getFitness()) {
-            bestEver = selection.select(population);
+            bestEver = Collections.min(population).copy();
         }
     }
 
