@@ -39,13 +39,18 @@ public class GeneticAlgorithm {
 
         for (int gen = 1; gen <= params.maxGenerations; gen++) {
             evaluator.evaluateAll(population);
-            GeneStats stats = GeneStats.from(gen, population);
-            history.add(stats);
-            if (bestEver == null || stats.bestFitness < bestEver.getFitness()) {
-                bestEver = selection.select(population);
-            }
+            recordGenerationStats(gen, population);
         }
         return bestEver;
+    }
+
+    private void recordGenerationStats(int gen, List<Chromosome> population) {
+        GeneStats stats = GeneStats.from(gen, population);
+        history.add(stats);
+
+        if (bestEver == null || stats.bestFitness < bestEver.getFitness()) {
+            bestEver = selection.select(population);
+        }
     }
 
     public List<GeneStats> getHistory() {
