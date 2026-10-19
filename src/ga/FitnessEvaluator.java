@@ -1,0 +1,41 @@
+package ga;
+
+import java.util.List;
+
+import decryptga.Evaluation;
+
+public class FitnessEvaluator {
+    private final String cipherText;
+    private long evaluations = 0;
+
+    public FitnessEvaluator(String cipherText) {
+        this.cipherText = cipherText.toLowerCase().replace("[^a-z]", "");
+    }
+
+    public double evaluate(Chromosome c) {
+        double fitnessScore = Evaluation.fitness(c.toString(), cipherText);
+        c.setFitness(fitnessScore);
+        evaluations++;
+        return fitnessScore;
+    }
+
+    public String decrypt(Chromosome c) {
+        return Evaluation.decrypt(c.toString(), cipherText);
+    }
+
+    public void EvaluateAll(List<Chromosome> population) {
+        for (Chromosome c : population) {
+            if (!c.isEvaluated()) {
+                evaluate(c);
+            }
+        }
+    }
+
+    public long getEvaluationCount() {
+        return evaluations;
+    }
+
+    public String getCipherText() {
+        return cipherText;
+    }
+}

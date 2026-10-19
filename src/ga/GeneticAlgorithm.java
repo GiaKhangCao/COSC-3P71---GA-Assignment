@@ -55,11 +55,4 @@ public class GeneticAlgorithm {
         // }
         return null;
     }
-
-    private void recordStats(int gen, List<Chromosome> sortedPop) {
-        Chromosome best = sortedPop.get(0);
-        if (bestEver == null || best.getFitness() < best.getFitness()) {
-            bestEver = best.copy();
-        }
-    }
 }
