@@ -41,10 +41,42 @@ public class GeneticAlgorithm {
         for (int gen = 1; gen <= params.maxGenerations; gen++) {
             evaluator.evaluateAll(population);
             recordGenerationStats(gen, population);
+            population = nextGeneration(population);
         }
         evaluator.evaluateAll(population);
         recordGenerationStats(params.maxGenerations + 1, population);
         return bestEver;
+    }
+
+    private List<Chromosome> nextGeneration(List<Chromosome> population) {
+        List<Chromosome> nextGene = new ArrayList<>(params.populationSize);
+
+        List<Chromosome> sorted = new ArrayList<>(population);
+        Collections.sort(sorted);
+        int elites = Math.min(params.eliteCount, params.populationSize);
+        for (int i = 0; i < elites; i++) {
+            nextGene.add(sorted.get(i).copy());
+        }
+
+        while (nextGene.size() < params.populationSize) {
+            Chromosome a = selection.select(population).copy();
+            Chromosome b = selection.select(population).copy();
+
+            Chromosome[] offsprings = (rng.nextDouble() < params.crossoverRate) ? crossover.crossover(a, b) : new Chromosome[]{a, b};
+
+            for (Chromosome offspring : offsprings) {
+                if (nextGene.size() >= params.populationSize) {
+                    break;
+                }
+
+                if (rng.nextDouble() < params.mutationRate) {
+                    mutator.mutate(offspring);
+                }
+                nextGene.add(offspring);
+            }
+        }
+
+        return nextGene;
     }
 
     private void recordGenerationStats(int gen, List<Chromosome> population) {
