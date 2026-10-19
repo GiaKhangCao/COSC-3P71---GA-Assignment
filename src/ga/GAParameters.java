@@ -15,6 +15,7 @@ public class GAParameters {
 
     public double crossoverRate = 0.9;
     public double mutationRate = 0.1;
+    public int selectionSize = 3;
     public int eliteCount = 2;
     public String crossoverType = "Uniform Crossover";
 
