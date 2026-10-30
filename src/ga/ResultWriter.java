@@ -1,0 +1,63 @@
+package ga;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ResultWriter {
+    private final String outputDir;
+
+    public ResultWriter(String outputDir) throws IOException {
+        this.outputDir = outputDir;
+        Files.createDirectories(Paths.get(outputDir));
+    }
+
+    /** Writes one run's per-generation history. */
+    public void writeRunHistory(String fileName, List<GeneStats> history) throws IOException {
+        List<String> lines = new ArrayList<>(history.size() + 1);
+        lines.add(GeneStats.csvHeader());
+        for (GeneStats stats : history) {
+            lines.add(stats.toCsv());
+        }
+        Files.write(Paths.get(outputDir, fileName), lines);
+    }
+
+    /**
+     * Averages several runs generation-by-generation and writes
+     * generation,meanBestFitness,meanAverageFitness.
+     * All runs must have the same number of generations.
+     */
+    public void writeAveraged(String fileName, List<List<GeneStats>> runs) throws IOException {
+        List<String> lines = new ArrayList<>();
+        lines.add("generation,meanBestFitness,meanAverageFitness");
+
+        if (!runs.isEmpty()) {
+            int generations = runs.get(0).size();
+            for (int i = 0; i < generations; i++) {
+                double totalBest = 0.0;
+                double totalAverage = 0.0;
+                for (List<GeneStats> run : runs) {
+                    GeneStats stats = run.get(i);
+                    totalBest += stats.bestFitness;
+                    totalAverage += stats.averageFitness;
+                }
+                int generation = runs.get(0).get(i).generation;
+                lines.add(generation + "," + (totalBest / runs.size()) + "," + (totalAverage / runs.size()));
+            }
+        }
+        Files.write(Paths.get(outputDir, fileName), lines);
+    }
+
+    /** Writes seed,bestFitness,bestKey for each run's final result. */
+    public void writeFinalResults(String fileName, long[] seeds, List<Chromosome> bests) throws IOException {
+        List<String> lines = new ArrayList<>(seeds.length + 1);
+        lines.add("seed,bestFitness,bestKey");
+        for (int i = 0; i < seeds.length; i++) {
+            Chromosome best = bests.get(i);
+            lines.add(seeds[i] + "," + best.getFitness() + "," + best.toKey());
+        }
+        Files.write(Paths.get(outputDir, fileName), lines);
+    }
+}
