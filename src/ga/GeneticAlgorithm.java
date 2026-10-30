@@ -36,7 +36,7 @@ public class GeneticAlgorithm {
     }
 
     public Chromosome run() {
-        List<Chromosome> population = initializer.CreatePopulation(params.populationSize, params.chromosomeLength1);
+        List<Chromosome> population = initializer.CreatePopulation(params.populationSize, params.chromosomeLength);
 
         for (int gen = 1; gen <= params.maxGenerations; gen++) {
             evaluator.evaluateAll(population);

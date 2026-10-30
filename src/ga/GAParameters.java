@@ -5,10 +5,8 @@ import java.io.IOException;
 import java.util.Properties;
 
 public class GAParameters {
-    public String data1 = "data/Data1.txt";
-    public String data2 = "data/Data2.txt";
-    public int chromosomeLength1 = 26;
-    public int chromosomeLength2 = 40;
+    public String dataFile = "data/Data1.txt";
+    public int chromosomeLength = 26;
 
     public int populationSize = 200;
     public int maxGenerations = 500;
@@ -30,10 +28,8 @@ public class GAParameters {
             props.load(in);
         }
 
-        p.data1 = props.getProperty("data1", p.data1).trim();
-        p.data2 = props.getProperty("data2", p.data2).trim();
-        p.chromosomeLength1 = Integer.parseInt(props.getProperty("chromosomeLength1", "" + p.chromosomeLength1).trim());
-        p.chromosomeLength2 = Integer.parseInt(props.getProperty("chromosomeLength2", "" + p.chromosomeLength2).trim());
+        p.dataFile = props.getProperty("data1", p.dataFile).trim();
+        p.chromosomeLength = Integer.parseInt(props.getProperty("chromosomeLength1", "" + p.chromosomeLength).trim());
 
         p.populationSize = Integer.parseInt(props.getProperty("populationSize", "" + p.populationSize).trim());
         p.maxGenerations = Integer.parseInt(props.getProperty("maxGenerations", "" + p.maxGenerations).trim());
