@@ -24,8 +24,7 @@ public class GeneticAlgorithm {
                             Random rng,
                             CrossoverOperator crossover,
                             Mutator mutator,
-                            FitnessEvaluator evaluator,
-                            String cipherText) {
+                            FitnessEvaluator evaluator) {
         this.params = params;
         this.rng = rng;
         this.crossover = crossover;
