@@ -32,12 +32,13 @@ public class App {
             System.exit(1);
             return;
         }
-        System.out.println("Running with: " + params.crossoverType + " Crossover Rate: " + params.crossoverRate + " Mutation Rate: " + params.mutationRate);
+        System.out.println(params.dataFile + " Running with: " + params.crossoverType + " Crossover Rate: " + params.crossoverRate + " Mutation Rate: " + params.mutationRate);
 
         String cipherText = loadCipherText(params.dataFile);
-        // One subfolder per crossover type and rate combination, e.g. results/UX/cx0.9_mut0.1
+        // One subfolder per data file, crossover type and rate combination, e.g. results/Data1/UX/cx0.9_mut0.1
+        String dataName = Paths.get(params.dataFile).getFileName().toString().replaceFirst("\\.[^.]*$", "");
         String rates = "cx" + params.crossoverRate + "_mut" + params.mutationRate;
-        ResultWriter writer = new ResultWriter(Paths.get(params.outputDir, params.crossoverType.toUpperCase(), rates).toString());
+        ResultWriter writer = new ResultWriter(Paths.get(params.outputDir, dataName, params.crossoverType.toUpperCase(), rates).toString());
 
         
 
