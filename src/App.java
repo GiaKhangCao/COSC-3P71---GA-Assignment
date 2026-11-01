@@ -32,10 +32,14 @@ public class App {
             System.exit(1);
             return;
         }
-        System.out.println("Running with " + params);
+        System.out.println("Running with: " + params.crossoverType + " Crossover Rate: " + params.crossoverRate + " Mutation Rate: " + params.mutationRate);
 
         String cipherText = loadCipherText(params.dataFile);
-        ResultWriter writer = new ResultWriter(params.outputDir);
+        // One subfolder per crossover type and rate combination, e.g. results/UX/cx0.9_mut0.1
+        String rates = "cx" + params.crossoverRate + "_mut" + params.mutationRate;
+        ResultWriter writer = new ResultWriter(Paths.get(params.outputDir, params.crossoverType.toUpperCase(), rates).toString());
+
+        
 
         List<List<GeneStats>> allHistories = new ArrayList<>();
         List<Chromosome> bests = new ArrayList<>();
