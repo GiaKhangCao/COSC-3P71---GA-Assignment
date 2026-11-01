@@ -2,6 +2,12 @@ package ga;
 
 import java.util.List;
 
+/**
+ * Snapshot of one generation, recorded every generation of every run.
+ * The report needs, averaged over seeds: best fitness per generation and
+ * average population fitness per generation.
+ */
+
 public class GeneStats {
     public final int generation;
     public final double bestFitness;

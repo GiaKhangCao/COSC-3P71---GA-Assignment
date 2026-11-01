@@ -4,6 +4,11 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
+/**
+ * Holds every user-tunable GA parameter in one place.
+ *
+ * Values are loaded from a .properties file (see params.properties) so settings can be changed without recompiling.
+ */
 public class GAParameters {
     public String dataFile;
     public int chromosomeLength;

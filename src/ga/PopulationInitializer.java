@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Builds the initial population of random individuals.
+ */
 public class PopulationInitializer {
     private final Random rng;
     

@@ -4,6 +4,16 @@ import java.util.List;
 
 import decryptga.Evaluation;
 
+/**
+ * Adapter between the GA and the course-provided fitness function
+ * (src/decryptga/Evaluation.java, left unmodified). Lower fitness = better.
+ *
+ * IMPORTANT: Evaluation.fitness sizes its array with the RAW text length but
+ * reads from the SANITIZED text, so any space/newline/punctuation in the cipher
+ * text throws StringIndexOutOfBoundsException. Always pass text that is already
+ * lowercase a-z only (Main.loadCipherText does this).
+ *
+ */
 public class FitnessEvaluator {
     private final String cipherText;
     private long evaluations = 0;

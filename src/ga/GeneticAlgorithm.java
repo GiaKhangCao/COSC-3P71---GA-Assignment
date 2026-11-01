@@ -8,6 +8,21 @@ import java.util.Random;
 import ga.crossover.CrossoverOperator;
 import ga.mutation.Mutator;
 
+/**
+ * The GA system: glues the components together and runs one complete run.
+ *
+ *   initialize POP
+ *   for gen = 1..maxGenerations:
+ *       evaluate POP, record stats
+ *       new POP = elites
+ *       while new POP not full:
+ *           select two parents (tournament)
+ *           with prob crossoverRate -> crossover, else copy parents
+ *           with prob mutationRate  -> mutate each child
+ *           add children
+ *       POP = new POP
+ */
+
 public class GeneticAlgorithm {
     private final GAParameters params;
     private final Random rng;

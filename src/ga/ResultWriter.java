@@ -6,6 +6,15 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Writes run data to CSV so you can graph it in Excel and run stats tests.
+ *
+ * Suggested files:
+ *   results/<label>_<crossover>_seed<N>.csv      per-generation history of one run
+ *   results/<label>_<crossover>_averaged.csv     best/avg fitness averaged over seeds, per generation
+ *   results/<label>_<crossover>_final.csv        final best fitness + key for each seed
+ *                                                (feeds min/max/mean/median/stdev table and t-test / Mann-Whitney U)
+ */
 public class ResultWriter {
     private final String outputDir;
 
