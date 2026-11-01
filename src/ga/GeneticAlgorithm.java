@@ -62,9 +62,13 @@ public class GeneticAlgorithm {
         return bestEver;
     }
 
+    /**
+     * Builds the next population from the current (evaluated) one.
+     */
     private List<Chromosome> nextGeneration(List<Chromosome> population) {
         List<Chromosome> nextGene = new ArrayList<>(params.populationSize);
 
+        //Sort a copy (or find the top eliteCount) and add copy()s of them to next.
         List<Chromosome> sorted = new ArrayList<>(population);
         Collections.sort(sorted);
         int elites = Math.min(params.eliteCount, params.populationSize);
@@ -72,6 +76,7 @@ public class GeneticAlgorithm {
             nextGene.add(sorted.get(i).copy());
         }
 
+        //Generate new generation by crossover and mutation
         while (nextGene.size() < params.populationSize) {
             Chromosome a = selection.select(population).copy();
             Chromosome b = selection.select(population).copy();
@@ -93,6 +98,7 @@ public class GeneticAlgorithm {
         return nextGene;
     }
 
+    /** Stores this generation's stats and updates bestEver. */
     private void recordGenerationStats(int gen, List<Chromosome> population) {
         GeneStats stats = GeneStats.from(gen, population);
         history.add(stats);

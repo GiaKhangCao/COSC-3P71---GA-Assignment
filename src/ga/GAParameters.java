@@ -26,6 +26,12 @@ public class GAParameters {
     public String outputDir;
     public String runLabel;
 
+    /**
+     * Loads parameters from a .properties file
+     *
+     * @param path path to the properties file
+     * @throws IOException if the file cannot be read
+     */
     public static GAParameters load(String path) throws IOException {
         GAParameters p = new GAParameters();
         Properties props = new Properties();

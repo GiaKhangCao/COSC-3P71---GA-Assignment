@@ -21,6 +21,12 @@ public class GeneStats {
         this.bestKey = bestKey;
     }
 
+    /**
+     * Computes the stats for an evaluated population.
+     *
+     * @param generation the generation number
+     * @param population evaluated individuals
+     */
     public static GeneStats from(int generation, List<Chromosome> population) {
         double bestFitness = Double.POSITIVE_INFINITY;
         double totalFitness = 0.0;
@@ -39,6 +45,7 @@ public class GeneStats {
         return new GeneStats(generation, bestFitness, averageFitness, bestKey);
     }
 
+    /** One CSV row: generation,best,average,bestKey */
     public String toCsv() {
         return generation + "," + bestFitness + "," + averageFitness + "," + bestKey;
     }
