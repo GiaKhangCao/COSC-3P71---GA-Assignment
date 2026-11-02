@@ -39,7 +39,7 @@ public class GAParameters {
             props.load(in);
         }
 
-        p.dataFile = getRequired(props, "data1");
+        p.dataFile = getRequired(props, "dataFile");
         p.chromosomeLength = getInt(props, "chromosomeLength");
 
         p.populationSize = getInt(props, "populationSize");
