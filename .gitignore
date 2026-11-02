@@ -3,3 +3,5 @@ bin/
 GA Assignment.iml
 .idea/
 .env
+tables/
+figures/
