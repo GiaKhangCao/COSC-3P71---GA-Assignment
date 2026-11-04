@@ -35,7 +35,7 @@ public class App {
         System.out.println(params.dataFile + " Running with: " + params.crossoverType + " Crossover Rate: " + params.crossoverRate + " Mutation Rate: " + params.mutationRate);
 
         String cipherText = loadCipherText(params.dataFile);
-        // One subfolder per data file, crossover type and rate combination, e.g. results/Data1/UX/cx0.9_mut0.1
+        // One subfolder per data file, crossover type and rate combination
         String dataName = Paths.get(params.dataFile).getFileName().toString().replaceFirst("\\.[^.]*$", "");
         String rates = "cx" + params.crossoverRate + "_mut" + params.mutationRate;
         ResultWriter writer = new ResultWriter(Paths.get(params.outputDir, dataName, params.crossoverType.toUpperCase(), rates).toString());
@@ -69,7 +69,7 @@ public class App {
         writer.writeFinalResults(prefix + "_final.csv", params.seeds, bests);
     }
 
-    /** Reads the cipher text file. The provided code strips spaces/newlines, but normalize here too. */
+    /** Reads the cipher text file. */
     private static String loadCipherText(String path) throws IOException {
         String raw = new String(Files.readAllBytes(Paths.get(path)));
         // Must be a-z only, or Evaluation.fitness throws (see FitnessEvaluator).
